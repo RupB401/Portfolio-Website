@@ -3,32 +3,43 @@ import { ArrowRight, ExternalLink, Github } from "lucide-react";
 const projects = [
   {
     id: 1,
-    title: "SaaS Landing Page",
-    description: "A beautiful landing page app using React and Tailwind.",
-    image: "/projects/project1.png",
-    tags: ["React", "TailwindCSS", "Supabase"],
-    demoUrl: "#",
-    githubUrl: "#",
+    title: "Glimmr",
+    description:
+      "Glimmr is a desktop app to display, search, and manage GIF overlays on Windows.",
+    image: "/Images/Gimmr.png",
+    tags: ["Python", "PyQt6"],
+
+    demoUrl: "https://github.com/RupB401/Glimmr",
+    githubUrl: "https://github.com/RupB401/Glimmr",
   },
   {
     id: 2,
-    title: "Orbit Analytics Dashboard",
+    title: "StockPlay",
     description:
-      "Interactive analytics dashboard with data visualization and filtering capabilities.",
-    image: "/projects/project2.png",
-    tags: ["TypeScript", "D3.js", "Next.js"],
-    demoUrl: "#",
-    githubUrl: "#",
+      "StockPlay - Real-Time Stock Market Simulator & Portfolio Tracker",
+    image: "/Images/StockPlay.png",
+    tags: ["React Js", "FastAPI", "PostgresSQL"],
+    demoUrl: "https://stockplay.netlify.app/",
+    githubUrl: "https://github.com/RupB401/StockPlay",
   },
   {
     id: 3,
-    title: "E-commerce Platform",
+    title: "Space Invader",
     description:
-      "Full-featured e-commerce platform with user authentication and payment processing.",
-    image: "/projects/project3.png",
-    tags: ["React", "Node.js", "Stripe"],
-    demoUrl: "#",
-    githubUrl: "#",
+      "A modern take on the classic Space Invaders game, built with Python and Pygame.",
+    image: "/Images/SpaceInvader.png",
+    tags: ["Python", "Pygame"],
+    demoUrl: "https://github.com/RupB401/Space-Invaders",
+    githubUrl: "https://github.com/RupB401/Space-Invaders",
+  },
+  {
+    id: 4,
+    title: "MovieCharFor",
+    description: "Shows movie names and add to favourites",
+    image: "/Images/Movie Clipfor.png",
+    tags: ["React JS", "JavaScript"],
+    demoUrl: "https://moviechartfor.netlify.app/",
+    githubUrl: "https://github.com/RupB401/MovieCharFor",
   },
 ];
 
@@ -46,11 +57,11 @@ export const ProjectsSection = () => {
           crafted with attention to detail, performance, and user experience.
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
           {projects.map((project, key) => (
             <div
               key={key}
-              className="group bg-card rounded-lg overflow-hidden shadow-xs card-hover"
+              className="group bg-card rounded-lg overflow-hidden shadow-xs card-hover h-full flex flex-col"
             >
               <div className="h-48 overflow-hidden">
                 <img
@@ -100,7 +111,7 @@ export const ProjectsSection = () => {
           <a
             className="cosmic-button w-fit flex items-center mx-auto gap-2"
             target="_blank"
-            href="https://github.com/machadop1407"
+            href="https://github.com/RupB401"
           >
             Check My Github <ArrowRight size={16} />
           </a>

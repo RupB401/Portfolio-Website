@@ -9,10 +9,10 @@ import { Footer } from "../components/Footer";
 
 export const Home = () => {
   return (
-    <div className="min-h-screen bg-base-100 text-base-content overflow-x-hidden">
+    <div className="min-h-screen text-base-content overflow-x-hidden">
       {/* Particle Background */}
       <ParticleBackground />
-      
+
       {/* Navbar */}
       <Navbar />
       {/* Main Content */}

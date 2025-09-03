@@ -2,7 +2,6 @@ import { cn } from "@/lib/utils";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import DarkModeToggle from "./DarkModeToggle";
-import ThemeSwitcher from "./ThemeSwitcher";
 
 const navItems = [
   { name: "Home", href: "#hero" },
@@ -37,8 +36,8 @@ export const Navbar = () => {
           href="#hero"
         >
           <span className="relative z-10">
-            <span className="text-base-content"> PedroTech </span>{" "}
-            <span className="text-primary">Portfolio</span>
+            <span className="text-base-content"> Case </span>{" "}
+            <span className="text-primary">Studies</span>
           </span>
         </a>
 
@@ -53,11 +52,10 @@ export const Navbar = () => {
               {item.name}
             </a>
           ))}
-          
+
           {/* Theme Controls */}
           <div className="flex items-center gap-2 ml-4">
             <DarkModeToggle />
-            <ThemeSwitcher />
           </div>
         </div>
 
@@ -71,7 +69,6 @@ export const Navbar = () => {
           {/* Theme Controls for Mobile */}
           <div className="flex items-center gap-1">
             <DarkModeToggle />
-            <ThemeSwitcher />
           </div>
           {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
