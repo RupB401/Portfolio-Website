@@ -1,27 +1,87 @@
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { Code, Database, Wrench, Palette, Globe, Server } from "lucide-react";
 
 const skills = [
   // Frontend
-  { name: "HTML/CSS", level: 95, category: "frontend" },
-  { name: "JavaScript", level: 90, category: "frontend" },
-  { name: "React", level: 90, category: "frontend" },
-  { name: "TypeScript", level: 85, category: "frontend" },
-  { name: "Tailwind CSS", level: 90, category: "frontend" },
-  { name: "Next.js", level: 80, category: "frontend" },
+  {
+    name: "HTML/CSS",
+    category: "frontend",
+    icon: Code,
+    color: "text-orange-500",
+  },
+  {
+    name: "JavaScript",
+    category: "frontend",
+    icon: Code,
+    color: "text-yellow-500",
+  },
+  { name: "React", category: "frontend", icon: Code, color: "text-blue-500" },
+  {
+    name: "Tailwind CSS",
+    category: "frontend",
+    icon: Palette,
+    color: "text-cyan-500",
+  },
+  
+  /*
+{
+  name: "Next.js",
+  category: "frontend",
+  icon: Globe,
+  color: "text-teal-500",
+}
+*/,
 
   // Backend
-  { name: "Node.js", level: 80, category: "backend" },
-  { name: "Express", level: 75, category: "backend" },
-  { name: "MongoDB", level: 70, category: "backend" },
-  { name: "PostgreSQL", level: 65, category: "backend" },
-  { name: "GraphQL", level: 60, category: "backend" },
+  {
+    name: "Node.js",
+    category: "backend",
+    icon: Server,
+    color: "text-green-600",
+  },
+  {
+    name: "Express",
+    category: "backend",
+    icon: Server,
+    color: "text-yellow-500",
+  },
+  {
+    name: "MongoDB",
+    category: "backend",
+    icon: Database,
+    color: "text-green-500",
+  },
+  {
+    name: "PostgreSQL",
+    category: "backend",
+    icon: Database,
+    color: "text-blue-700",
+  },
+  { name: "Python", category: "backend", icon: Code, color: "text-yellow-600" },
+  {
+    name: "FastAPI",
+    category: "backend",
+    icon: Server,
+    color: "text-teal-600",
+  },
+  {
+    name: "Flask",
+    category: "backend",
+    icon: Server,
+    color: "text-yellow-500",
+  },
 
   // Tools
-  { name: "Git/GitHub", level: 90, category: "tools" },
-  { name: "Docker", level: 70, category: "tools" },
-  { name: "Figma", level: 85, category: "tools" },
-  { name: "VS Code", level: 95, category: "tools" },
+  {
+    name: "Git/GitHub",
+    category: "tools",
+    icon: Wrench,
+    color: "text-orange-600",
+  },
+  { name: "Figma", category: "tools", icon: Palette, color: "text-purple-500" },
+  { name: "VS Code", category: "tools", icon: Code, color: "text-blue-600" },
+  { name: "Docker", category: "tools", icon: Wrench, color: "text-blue-500" },
 ];
 
 const categories = ["all", "frontend", "backend", "tools"];
@@ -56,29 +116,35 @@ export const SkillsSection = () => {
           ))}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredSkills.map((skill, key) => (
-            <div
-              key={key}
-              className="bg-card p-6 rounded-lg shadow-xs card-hover"
-            >
-              <div className="text-left mb-4">
-                <h3 className="font-semibold text-lg"> {skill.name}</h3>
-              </div>
-              <div className="w-full bg-secondary/50 h-2 rounded-full overflow-hidden">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+          {filteredSkills.map((skill, key) => {
+            const IconComponent = skill.icon;
+            return (
+              <div
+                key={key}
+                className="bg-card p-6 rounded-lg shadow-xs card-hover h-full flex flex-col items-center text-center group hover:scale-105 transition-all duration-300"
+              >
                 <div
-                  className="bg-primary h-2 rounded-full origin-left animate-[grow_1.5s_ease-out]"
-                  style={{ width: skill.level + "%" }}
-                />
+                  className={cn(
+                    "mb-4 p-3 rounded-full bg-gray-100 dark:bg-gray-800 group-hover:bg-primary/10 transition-colors",
+                    skill.color
+                  )}
+                >
+                  <IconComponent className="h-8 w-8" />
+                </div>
+                <h3 className="font-semibold text-lg mb-2">{skill.name}</h3>
+                <div
+                  className={cn(
+                    "px-3 py-1 rounded-full text-xs font-medium bg-gray-100 dark:bg-gray-800",
+                    skill.color,
+                    "bg-opacity-20"
+                  )}
+                >
+                  {skill.category}
+                </div>
               </div>
-
-              <div className="text-right mt-1">
-                <span className="text-sm text-muted-foreground">
-                  {skill.level}%
-                </span>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

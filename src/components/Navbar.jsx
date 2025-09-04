@@ -7,6 +7,7 @@ const navItems = [
   { name: "Home", href: "#hero" },
   { name: "About", href: "#about" },
   { name: "Skills", href: "#skills" },
+  { name: "Experience", href: "#experience" },
   { name: "Projects", href: "#projects" },
   { name: "Contact", href: "#contact" },
 ];
@@ -17,7 +18,7 @@ export const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.screenY > 10);
+      setIsScrolled(window.scrollY > 50);
     };
 
     window.addEventListener("scroll", handleScroll);
@@ -26,9 +27,15 @@ export const Navbar = () => {
   return (
     <nav
       className={cn(
-        "fixed w-full z-50 transition-all duration-300",
-        isScrolled ? "py-3 bg-base-100/80 backdrop-blur-md shadow-lg" : "py-5"
+        "fixed w-full z-50 transition-all duration-500",
+        isScrolled
+          ? "py-3 bg-gray-400/10 dark:bg-gray-400/10 backdrop-blur-xl border-b border-gray-400/20 dark:border-gray-600/30 shadow-2xl"
+          : "py-5 bg-transparent"
       )}
+      style={{
+        backdropFilter: isScrolled ? "blur(20px) saturate(180%)" : "none",
+        WebkitBackdropFilter: isScrolled ? "blur(20px) saturate(180%)" : "none",
+      }}
     >
       <div className="container flex items-center justify-between">
         <a
@@ -37,7 +44,7 @@ export const Navbar = () => {
         >
           <span className="relative z-10">
             <span className="text-base-content"> Case </span>{" "}
-            <span className="text-primary">Studies</span>
+            <span className="text-teal-400">Studies</span>
           </span>
         </a>
 
@@ -60,27 +67,31 @@ export const Navbar = () => {
         </div>
 
         {/* mobile nav */}
-
-        <button
-          onClick={() => setIsMenuOpen((prev) => !prev)}
-          className="md:hidden p-2 text-base-content z-50 flex items-center gap-2"
-          aria-label={isMenuOpen ? "Close Menu" : "Open Menu"}
-        >
+        <div className="md:hidden flex items-center gap-2">
           {/* Theme Controls for Mobile */}
-          <div className="flex items-center gap-1">
-            <DarkModeToggle />
-          </div>
-          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+          <DarkModeToggle />
+
+          <button
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+            className="p-2 text-base-content z-50"
+            aria-label={isMenuOpen ? "Close Menu" : "Open Menu"}
+          >
+            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
 
         <div
           className={cn(
-            "fixed inset-0 bg-base-100/95 backdrop-blur-md z-40 flex flex-col items-center justify-center",
-            "transition-all duration-300 md:hidden",
+            "fixed inset-0 bg-gray-900/60 dark:bg-gray-800/70 backdrop-blur-2xl border border-gray-400/20 dark:border-gray-600/30 shadow-2xl z-40 flex flex-col items-center justify-center",
+            "transition-all duration-500 md:hidden",
             isMenuOpen
               ? "opacity-100 pointer-events-auto"
               : "opacity-0 pointer-events-none"
           )}
+          style={{
+            backdropFilter: "blur(25px) saturate(180%)",
+            WebkitBackdropFilter: "blur(25px) saturate(180%)",
+          }}
         >
           <div className="flex flex-col space-y-8 text-xl">
             {navItems.map((item, key) => (

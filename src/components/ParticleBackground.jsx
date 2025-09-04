@@ -4,6 +4,7 @@ import { loadSlim } from "tsparticles-slim";
 
 const ParticleBackground = () => {
   const [isDark, setIsDark] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
   const particlesInit = useCallback(async (engine) => {
     await loadSlim(engine);
@@ -11,6 +12,23 @@ const ParticleBackground = () => {
 
   const particlesLoaded = useCallback(async (container) => {
     console.log(container);
+  }, []);
+
+  // Check device type and screen size
+  useEffect(() => {
+    const checkDevice = () => {
+      const isMobileDevice =
+        window.innerWidth <= 768 ||
+        /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+          navigator.userAgent
+        );
+      setIsMobile(isMobileDevice);
+    };
+
+    checkDevice();
+    window.addEventListener("resize", checkDevice);
+
+    return () => window.removeEventListener("resize", checkDevice);
   }, []);
 
   // Check if current theme is dark
@@ -46,6 +64,14 @@ const ParticleBackground = () => {
     };
   }, []);
 
+  // Get particle count based on device type
+  const getParticleCount = () => {
+    if (isMobile) {
+      return window.innerWidth <= 480 ? 30 : 60; // Phone: 30, Tablet: 60
+    }
+    return 180; // Desktop: 180
+  };
+
   // Different particle configs for light and dark themes
   const getParticleConfig = () => ({
     background: {
@@ -57,21 +83,21 @@ const ParticleBackground = () => {
     interactivity: {
       events: {
         onClick: {
-          enable: true,
+          enable: !isMobile, // Disable click interactions on mobile
           mode: "push",
         },
         onHover: {
-          enable: true,
+          enable: !isMobile, // Disable hover interactions on mobile
           mode: "repulse",
         },
         resize: true,
       },
       modes: {
         push: {
-          quantity: 4,
+          quantity: isMobile ? 2 : 4, // Fewer particles on mobile
         },
         repulse: {
-          distance: 200,
+          distance: isMobile ? 100 : 200, // Smaller repulse distance on mobile
           duration: 0.4,
         },
       },
@@ -108,15 +134,15 @@ const ParticleBackground = () => {
           default: "bounce",
         },
         random: false,
-        speed: 1.5,
+        speed: isMobile ? 0.8 : 1.5, // Slower movement on mobile
         straight: false,
       },
       number: {
         density: {
           enable: true,
-          area: 600,
+          area: isMobile ? 400 : 600, // Smaller area density on mobile
         },
-        value: 180,
+        value: getParticleCount(), // Dynamic particle count
       },
       opacity: {
         value: isDark ? 0.8 : 0.6,

@@ -7,21 +7,15 @@ const experiences = [
     organization: "Prabharani Public School",
     Passed: "2019 (10th) - 2021 (12th)",
     location: "Berhampore, Murshidabad, West Bengal",
-    type: "Leadership",
-    description:
-      "Leading a team of 5 developers to create the club's official and manage technical workshops for fellow students.",
-    achievements: [
-      "Organized 3 coding workshops with 50+ attendees",
-      "Developed club website using React and Tailwind CSS",
-      "Mentored junior members in web development",
-    ],
+    type: "Schooling",
+
     icon: Users,
     color: "text-blue-500",
   },
   {
     id: 2,
-    title: "Hackathon Participant",
-    organization: "TechFest 2024",
+    title: "Code Vision",
+    organization: "College Club",
     period: "Mar 2024",
     location: "University Auditorium",
     type: "Competition",
@@ -72,7 +66,7 @@ const experiences = [
 ];
 
 const typeColors = {
-  Leadership: "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200",
+  Schooling: "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200",
   Competition:
     "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200",
   Volunteer:
@@ -93,71 +87,86 @@ export const ExperienceSection = () => {
           {/* Timeline line */}
           <div className="absolute left-4 md:left-1/2 md:transform md:-translate-x-1/2 top-0 bottom-0 w-0.5 bg-primary/20"></div>
 
-          <div className="space-y-12">
+          <div className="space-y-8 md:space-y-12">
             {experiences.map((exp, index) => (
               <div
                 key={exp.id}
-                className={`relative flex flex-col md:flex-row gap-8 ${
+                className={`relative flex flex-col md:flex-row gap-4 md:gap-8 ${
                   index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
                 }`}
               >
                 {/* Timeline dot */}
-                <div className="absolute left-4 md:left-1/2 md:transform md:-translate-x-1/2 w-3 h-3 bg-primary rounded-full border-4 border-background z-10"></div>
+                <div className="absolute left-4 md:left-1/2 md:transform md:-translate-x-1/2 w-3 h-3 bg-primary rounded-full border-4 border-background z-10 top-6"></div>
 
                 {/* Content */}
                 <div className="flex-1 ml-12 md:ml-0 md:w-1/2">
-                  <div className="gradient-border p-6 card-hover">
-                    <div className="flex items-start gap-4 mb-4">
-                      <div className={`p-3 rounded-full bg-primary/10`}>
-                        <exp.icon className={`h-6 w-6 ${exp.color}`} />
+                  <div className="gradient-border p-4 sm:p-6 card-hover rounded-xl bg-card/50 backdrop-blur-sm">
+                    <div className="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-4 mb-4">
+                      <div
+                        className={`p-2 sm:p-3 rounded-full bg-primary/10 w-fit`}
+                      >
+                        <exp.icon
+                          className={`h-5 w-5 sm:h-6 sm:w-6 ${exp.color}`}
+                        />
                       </div>
-                      <div className="flex-1">
-                        <div className="flex flex-wrap items-center gap-2 mb-2">
-                          <h3 className="text-xl font-semibold">{exp.title}</h3>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex flex-col sm:flex-row sm:items-center gap-2 mb-2">
+                          <h3 className="text-lg sm:text-xl font-semibold leading-tight">
+                            {exp.title}
+                          </h3>
                           <span
-                            className={`px-2 py-1 rounded-full text-xs font-medium ${
+                            className={`px-2 py-1 rounded-full text-xs font-medium w-fit ${
                               typeColors[exp.type]
                             }`}
                           >
                             {exp.type}
                           </span>
                         </div>
-                        <h4 className="text-lg text-primary font-medium">
+                        <h4 className="text-base sm:text-lg text-primary font-medium mb-2">
                           {exp.organization}
                         </h4>
-                        <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground mt-2">
+                        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs sm:text-sm text-muted-foreground">
                           <div className="flex items-center gap-1">
-                            <Calendar className="h-4 w-4" />
-                            <span>{exp.period}</span>
+                            <Calendar className="h-3 w-3 sm:h-4 sm:w-4 flex-shrink-0" />
+                            <span className="truncate">
+                              {exp.period || exp.Passed}
+                            </span>
                           </div>
                           <div className="flex items-center gap-1">
-                            <MapPin className="h-4 w-4" />
-                            <span>{exp.location}</span>
+                            <MapPin className="h-3 w-3 sm:h-4 sm:w-4 flex-shrink-0" />
+                            <span className="truncate">{exp.location}</span>
                           </div>
                         </div>
                       </div>
                     </div>
 
-                    <p className="text-muted-foreground mb-4">
-                      {exp.description}
-                    </p>
+                    {exp.description && (
+                      <p className="text-sm sm:text-base text-muted-foreground mb-4 leading-relaxed">
+                        {exp.description}
+                      </p>
+                    )}
 
-                    <div className="space-y-2">
-                      <h5 className="font-semibold text-sm">
-                        Key Achievements:
-                      </h5>
-                      <ul className="space-y-1">
-                        {exp.achievements.map((achievement, idx) => (
-                          <li
-                            key={idx}
-                            className="text-sm text-muted-foreground flex items-start gap-2"
-                          >
-                            <span className="text-primary mt-1">•</span>
-                            <span>{achievement}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                    {Array.isArray(exp.achievements) &&
+                      exp.achievements.length > 0 && (
+                        <div className="space-y-2">
+                          <h5 className="font-semibold text-sm sm:text-base">
+                            Key Achievements:
+                          </h5>
+                          <ul className="space-y-1 sm:space-y-2">
+                            {exp.achievements.map((achievement, idx) => (
+                              <li
+                                key={idx}
+                                className="text-xs sm:text-sm text-muted-foreground flex items-start gap-2 leading-relaxed"
+                              >
+                                <span className="text-primary mt-0.5 sm:mt-1 flex-shrink-0">
+                                  •
+                                </span>
+                                <span>{achievement}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
                   </div>
                 </div>
 

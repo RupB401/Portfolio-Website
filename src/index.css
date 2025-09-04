@@ -64,7 +64,7 @@
 
 @layer base {
   :root {
-    --background: 210 40% 98%;
+    --background: 60 56% 94%; /* soft cream/beige */
     --foreground: 222 47% 11%;
 
     --card: 0 0% 100%;
