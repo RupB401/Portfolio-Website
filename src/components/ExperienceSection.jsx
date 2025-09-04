@@ -1,75 +1,65 @@
-import { Calendar, MapPin, Award, Users } from "lucide-react";
+import { Calendar, MapPin, Award, Globe2, User } from "lucide-react";
 
 const experiences = [
+  
   {
     id: 1,
-    title: "Higher Secondary Education(10th- 12th Grade",
-    organization: "Prabharani Public School",
-    Passed: "2019 (10th) - 2021 (12th)",
-    location: "Berhampore, Murshidabad, West Bengal",
-    type: "Schooling",
-
-    icon: Users,
-    color: "text-blue-500",
-  },
-  {
-    id: 2,
     title: "Code Vision",
     organization: "College Club",
-    period: "Mar 2024",
-    location: "University Auditorium",
-    type: "Competition",
+    period: "2023 - present",
+    location: "University Campus",
+    type: "Member",
     description:
-      "Participated in 24-hour hackathon focusing on sustainable technology solutions.",
+      "Active member of Code Vision since 2nd year, contributing to events, management, and club growth.",
     achievements: [
-      "Built an eco-friendly transportation app",
-      "Secured 3rd place out of 40+ teams",
-      "Collaborated with cross-functional team",
+      "Joined as Coordinator in 2023, promoted to Organizer in 2024, and currently serving as Governor",
+      "Leading a team to manage club operations and social media presence",
+      "Participated in and organized multiple coding events and workshops",
     ],
-    icon: Award,
+    icon: User,
     color: "text-green-500",
   },
   {
-    id: 3,
-    title: "Event Coordinator",
-    organization: "Coding Society",
-    period: "Jan 2024 - Aug 2024",
+    id: 2,
+    title: "Graphics Team Lead",
+    organization: "Google Developers Group BCET",
+    period: "September 2024 - Present",
     location: "University Campus",
-    type: "Volunteer",
+    type: "Community",
     description:
-      "Coordinated technical events and programming competitions for the university coding society.",
+      "Led the creative design efforts for GDG events, ensuring impactful visual communication and branding.",
     achievements: [
-      "Organized 5 programming contests",
-      "Managed event logistics for 100+ participants",
-      "Increased club membership by 40%",
+      "Designed posters, event banners, and certificates for workshops and events",
+      "Contributed to the success of major events such as the Google Gen AI Study Jam",
+      "Collaborated with organizing team to plan, execute, and complete multiple tech events.",
     ],
-    icon: Calendar,
+    icon: Globe2,
     color: "text-purple-500",
   },
-  {
-    id: 4,
-    title: "Open Source Contributor",
-    organization: "GitHub Community",
-    period: "Dec 2023 - Present",
-    location: "Remote",
-    type: "Contribution",
-    description:
-      "Contributing to open source projects and participating in community discussions.",
-    achievements: [
-      "Contributed to 3 open source projects",
-      "Fixed 10+ bugs and added new features",
-      "Active in developer community forums",
-    ],
-    icon: Award,
-    color: "text-orange-500",
-  },
+  // {
+  //   id: 3,
+  //   title: "Open Source Contributor",
+  //   organization: "GitHub Community",
+  //   period: "Dec 2023 - Present",
+  //   location: "Remote",
+  //   type: "Contribution",
+  //   description:
+  //     "Contributing to open source projects and participating in community discussions.",
+  //   achievements: [
+  //     "Contributed to 3 open source projects",
+  //     "Fixed 10+ bugs and added new features",
+  //     "Active in developer community forums",
+  //   ],
+  //   icon: Award,
+  //   color: "text-orange-500",
+  // },
 ];
 
 const typeColors = {
   Schooling: "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200",
-  Competition:
+  Member:
     "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200",
-  Volunteer:
+  Community:
     "bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200",
   Contribution:
     "bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200",

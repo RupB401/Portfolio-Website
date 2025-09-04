@@ -57,96 +57,59 @@ export const ContactSection = () => {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-          <div className="space-y-8">
-            <h3 className="text-2xl font-semibold mb-6">
-              {" "}
-              Contact Information
-            </h3>
-
-            <div className="space-y-6 justify-center">
-              <div className="flex items-start space-x-4">
-                <div className="p-3 rounded-full bg-primary/10">
-                  <Mail className="h-6 w-6 text-primary" />{" "}
+          {/* Contact Information */}
+          <div className="flex flex-col justify-between h-full p-8">
+            <div>
+              <h3 className="text-left text-2xl font-semibold mb-6">
+                Contact Information
+              </h3>
+              <div className="space-y-6 justify-center">
+                <div className="flex items-start space-x-4">
+                  <div className="p-3 rounded-full bg-primary/10">
+                    <Mail className="h-6 w-6 text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="text-left font-medium">Email</h4>
+                    <a
+                      href="mailto:rb636739@gmail.com"
+                      className="text-muted-foreground hover:text-primary transition-colors"
+                    >
+                      rb636739@gmail.com
+                    </a>
+                  </div>
                 </div>
-                <div>
-                  <h4 className="font-medium"> Email</h4>
-                  <a
-                    href="mailto:rb636739@gmail.com"
-                    className="text-muted-foreground hover:text-primary transition-colors"
-                  >
-                    rb636739@gmail.com
-                  </a>
+                <div className="flex items-start space-x-4">
+                  <div className="p-3 rounded-full bg-primary/10">
+                    <Phone className="h-6 w-6 text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="text-left font-medium">Phone</h4>
+                    <a
+                      href="tel:9564342814"
+                      className="text-muted-foreground hover:text-primary transition-colors"
+                    >
+                      9564342814
+                    </a>
+                  </div>
                 </div>
-              </div>
-              <div className="flex items-start space-x-4">
-                <div className="p-3 rounded-full bg-primary/10">
-                  <Phone className="h-6 w-6 text-primary" />{" "}
+                <div className="flex items-start space-x-4">
+                  <div className="p-3 rounded-full bg-primary/10">
+                    <MapPin className="h-6 w-6 text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="text-left font-medium">Location</h4>
+                    <a className="text-muted-foreground hover:text-primary transition-colors">
+                      Krishnanagar, West Bengal, India
+                    </a>
+                  </div>
                 </div>
-                <div>
-                  <h4 className="font-medium"> Phone</h4>
-                  <a
-                    href="tel:9564342814"
-                    className="text-muted-foreground hover:text-primary transition-colors"
-                  >
-                    9564342814
-                  </a>
-                </div>
-              </div>
-              <div className="flex items-start space-x-4">
-                <div className="p-3 rounded-full bg-primary/10">
-                  <MapPin className="h-6 w-6 text-primary" />{" "}
-                </div>
-                <div>
-                  <h4 className="font-medium"> Location</h4>
-                  <a className="text-muted-foreground hover:text-primary transition-colors">
-                    Krishnanagar, West Bengal, India
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-8">
-              <h4 className="font-medium mb-4"> Connect With Me</h4>
-              <div className="flex gap-4 mt-6">
-                <a
-                  href="https://www.linkedin.com/in/rup-kumar-biswas-082452307/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title="LinkedIn"
-                >
-                  <FaLinkedin className="w-7 h-7 text-[#0A66C2] hover:text-primary transition-colors" />
-                </a>
-                <a
-                  href="https://www.reddit.com/u/Dr_Spktrm464/s/7vyEJ4A3Cq"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title="Reddit"
-                >
-                  <FaReddit className="w-7 h-7 text-[#FF4500] hover:text-primary transition-colors" />
-                </a>
-                <a
-                  href="https://www.instagram.com/drstone2019__"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title="Instagram"
-                >
-                  <FaInstagram className="w-7 h-7 text-[#E4405F] hover:text-primary transition-colors" />
-                </a>
-                <a
-                  href="https://discordapp.com/users/941973171307962398"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title="Discord"
-                >
-                  <FaDiscord className="w-7 h-7 text-[#5865F2] hover:text-primary transition-colors" />
-                </a>
               </div>
             </div>
           </div>
 
+          {/* Message Box */}
           <div className="bg-card p-8 rounded-lg shadow-xs">
-            <h3 className="text-2xl font-semibold mb-6"> Send a Message</h3>
-
+            <h3 className="text-2xl font-semibold mb-6">Send a Message</h3>
             <form className="space-y-6" onSubmit={handleSubmit}>
               <div>
                 <label
@@ -209,6 +172,44 @@ export const ContactSection = () => {
                 <Send size={16} />
               </button>
             </form>
+          </div>
+        </div>
+
+        <div className="pt-12 flex flex-col items-center">
+          <h4 className="text-4xl font-medium mb-4">Connect With Me</h4>
+          <div className="flex gap-4 mt-2">
+            <a
+              href="https://www.linkedin.com/in/rup-kumar-biswas-082452307/"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="LinkedIn"
+            >
+              <FaLinkedin className="w-8 h-8 text-[#0A66C2] hover:text-primary transition-colors" />
+            </a>
+            <a
+              href="https://www.reddit.com/u/Dr_Spktrm464/s/7vyEJ4A3Cq"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Reddit"
+            >
+              <FaReddit className="w-8 h-8 text-[#FF4500] hover:text-primary transition-colors" />
+            </a>
+            <a
+              href="https://www.instagram.com/drstone2019__"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Instagram"
+            >
+              <FaInstagram className="w-8 h-8 text-[#E4405F] hover:text-primary transition-colors" />
+            </a>
+            <a
+              href="https://discordapp.com/users/941973171307962398"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Discord"
+            >
+              <FaDiscord className="w-8 h-8 text-[#5865F2] hover:text-primary transition-colors" />
+            </a>
           </div>
         </div>
       </div>
