@@ -11,13 +11,15 @@ export const AboutSection = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
             <h3 className="text-2xl font-semibold">
-              Code Crafter & Digital Innovator 
+              Code Crafter & Digital Innovator
             </h3>
 
             <p className="text-muted-foreground">
-              Aspiring Web Developer exploring modern technologies to build responsive and creative web applications.
-              I thrive in collaborative environments and love tackling new challenges that push my technical and creative boundaries.<br />
-
+              Aspiring Web Developer exploring modern technologies to build
+              responsive and creative web applications. I thrive in
+              collaborative environments and love tackling new challenges that
+              push my technical and creative boundaries.
+              <br />
             </p>
 
             <p className="text-muted-foreground">
@@ -33,8 +35,10 @@ export const AboutSection = () => {
               </a>
 
               <a
-                href=""
+                href="https://drive.google.com/file/d/1_xlHUg7lRS8PEtfKxfNKcyYGwz7TL-1K/view?usp=sharing"
                 className="cosmic-button"
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 Download CV
               </a>
@@ -64,7 +68,8 @@ export const AboutSection = () => {
                 <div className="text-left">
                   <h4 className="font-semibold text-lg">UI/UX Design</h4>
                   <p className="text-muted-foreground">
-                    Experimenting with design tools like Figma to understand the basics of intuitive and user-friendly interfaces.
+                    Experimenting with design tools like Figma to understand the
+                    basics of intuitive and user-friendly interfaces.
                   </p>
                 </div>
               </div>
@@ -78,7 +83,8 @@ export const AboutSection = () => {
                 <div className="text-left">
                   <h4 className="font-semibold text-lg">Python Programming</h4>
                   <p className="text-muted-foreground">
-                    Building problem-solving skills with Python and exploring its use in web and application development.
+                    Building problem-solving skills with Python and exploring
+                    its use in web and application development.
                   </p>
                 </div>
               </div>
