@@ -48,6 +48,15 @@ const projects = [
     demoUrl: "https://moviechartfor.netlify.app/",
     githubUrl: "https://github.com/RupB401/MovieCharFor",
   },
+  {
+    id: 5,
+    title: "FluxPlayer",
+    description:"Video Player made with python and PyQt6",
+    image: "/Images/FluxPlayer.png",
+    tags: ["Python", "PyQt6"],
+    demoUrl: "https://github.com/RupB401/FluxPlayer",
+    githubUrl: "https://github.com/RupB401/FluxPlayer",
+  }
 ];
 
 export const ProjectsSection = () => {

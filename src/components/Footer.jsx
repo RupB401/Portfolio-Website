@@ -6,7 +6,7 @@ export const Footer = () => {
       {" "}
       <p className="text-sm text-muted-foreground">
         {" "}
-        &copy; {new Date().getFullYear()} Made with React and TailwindCSS by Rup Kumar Biswas. All rights reserved.
+        &copy; {new Date().getFullYear()} Made with React and TailwindCSS by Rup Kumar Biswas.
       </p>
       <a
         href="#hero"
